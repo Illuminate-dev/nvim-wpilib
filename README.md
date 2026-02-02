@@ -2,6 +2,8 @@
 
 A Neovim plugin for FRC (FIRST Robotics Competition) WPILib development. Run Gradle commands, deploy to your RoboRIO, and simulate your robot code without leaving Neovim.
 
+Also this is 100% vibecoded
+
 ## Features
 
 - **Build, Deploy, Simulate** - Run all common WPILib Gradle commands
@@ -23,7 +25,7 @@ A Neovim plugin for FRC (FIRST Robotics Competition) WPILib development. Run Gra
 
 ```lua
 {
-  "yourusername/nvim-wpilib",
+  "illuminate-dev/nvim-wpilib",
   config = function()
     require("wpilib").setup({
       team_number = 1234, -- Your FRC team number
@@ -36,7 +38,7 @@ A Neovim plugin for FRC (FIRST Robotics Competition) WPILib development. Run Gra
 
 ```lua
 use {
-  "yourusername/nvim-wpilib",
+  "illuminate-dev/nvim-wpilib",
   config = function()
     require("wpilib").setup({
       team_number = 1234,
@@ -48,7 +50,7 @@ use {
 ### vim-plug
 
 ```vim
-Plug 'yourusername/nvim-wpilib'
+Plug 'illuminate-dev/nvim-wpilib'
 
 " In your init.lua or after plugin loads:
 lua require("wpilib").setup({ team_number = 1234 })
@@ -110,24 +112,26 @@ require("wpilib").setup({
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `:WPILibBuild` | Build robot code (`./gradlew build`) |
-| `:WPILibDeploy [team]` | Deploy to RoboRIO (`./gradlew deploy`) |
-| `:WPILibSimulate [java\|cpp]` | Run simulation |
-| `:WPILibClean` | Clean build artifacts (`./gradlew clean`) |
-| `:WPILibTest` | Run tests (`./gradlew test`) |
-| `:WPILibStatus` | Show project status and configuration |
-| `:WPILibStop` | Stop the currently running command |
+| Command                       | Description                               |
+| ----------------------------- | ----------------------------------------- |
+| `:WPILibBuild`                | Build robot code (`./gradlew build`)      |
+| `:WPILibDeploy [team]`        | Deploy to RoboRIO (`./gradlew deploy`)    |
+| `:WPILibSimulate [java\|cpp]` | Run simulation                            |
+| `:WPILibClean`                | Clean build artifacts (`./gradlew clean`) |
+| `:WPILibTest`                 | Run tests (`./gradlew test`)              |
+| `:WPILibStatus`               | Show project status and configuration     |
+| `:WPILibStop`                 | Stop the currently running command        |
 
 ### Command Arguments
 
 **Deploy with team number override:**
+
 ```vim
 :WPILibDeploy 1234
 ```
 
 **Simulate with specific type:**
+
 ```vim
 :WPILibSimulate cpp
 ```
@@ -153,7 +157,7 @@ Create `~/.config/nvim/lua/plugins/wpilib.lua`:
 
 ```lua
 return {
-  "yourusername/nvim-wpilib",
+  "illuminate-dev/nvim-wpilib",
   ft = { "java", "cpp" }, -- Lazy load for Java/C++ files
   cmd = {
     "WPILibBuild",
@@ -184,7 +188,7 @@ return {
 
 ```lua
 return {
-  "yourusername/nvim-wpilib",
+  "illuminate-dev/nvim-wpilib",
   cmd = { "WPILibBuild", "WPILibDeploy", "WPILibSimulate" },
   keys = {
     { "<leader>cRb", "<cmd>WPILibBuild<cr>", desc = "Build Robot" },
@@ -303,6 +307,7 @@ require("wpilib").setup({
 ### Checking JDK Status
 
 Run `:WPILibStatus` to see which JDK will be used. The output shows:
+
 - Whether WPILib JDK detection is enabled
 - The detected WPILib JDK path (if found)
 - The active JAVA_HOME that will be used for commands
@@ -313,10 +318,12 @@ Run `:WPILibStatus` to see which JDK will be used. The output shows:
 ### "Not a WPILib project" error
 
 Make sure you're in a directory containing:
+
 - `build.gradle`
 - Either `vendordeps/` folder or `.wpilib/wpilib_preferences.json`
 
 Or disable auto-detection:
+
 ```lua
 require("wpilib").setup({ auto_detect = false })
 ```
@@ -334,11 +341,13 @@ require("wpilib").setup({
 ### Deploy fails to find RoboRIO
 
 1. Ensure your team number is set:
+
    ```lua
    require("wpilib").setup({ team_number = 1234 })
    ```
 
 2. Or set a custom address:
+
    ```lua
    require("wpilib").setup({ roborio_address = "10.12.34.2" })
    ```
@@ -356,6 +365,7 @@ If you have WPILib installed but the JDK isn't being detected:
 1. Check that WPILib is installed in the standard location (`~/wpilib/<YEAR>/` on Unix, `C:\Users\Public\wpilib\<YEAR>\` on Windows)
 
 2. Specify the year explicitly:
+
    ```lua
    require("wpilib").setup({ wpilib_year = 2025 })
    ```
